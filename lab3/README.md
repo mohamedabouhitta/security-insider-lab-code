@@ -19,7 +19,9 @@ sh lab3/run.sh "$PWD/data/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.
 docker run --rm -v "$PWD/lab3":/work lab3 python plot_curves.py
 ```
 
-The SVM takes the longest (many minutes on the full training set). Results go to `results/`, figures to `images/`.
+The whole run took about 30 minutes on our Intel Mac; the SVM takes the longest and prints nothing while it trains.
+Results go to `results/`, figures to `images/`. At the end a table compares all eight models; the accuracies are between
+98.2% (SVM) and 99.95% (k-Nearest Neighbors).
 
 ## Tasks 4 and 5: eBPF/XDP
 
@@ -31,6 +33,9 @@ docker run --rm --privileged -v "$PWD/lab3":/lab xdp-lab bash /lab/task5/check_t
 docker run --rm --privileged -v "$PWD/lab3/task4":/work xdp-lab bash /work/test.sh native
 docker run --rm --privileged -v "$PWD/lab3/task4":/work xdp-lab bash /work/test.sh skb
 ```
+
+What you should see in Task 4: after blocking 10.0.0.2, its 20 pings get `0 received`, the pings from 10.0.0.3 all arrive,
+and after unblocking 10.0.0.2 is answered again.
 
 - `task4/xdp_blocklist.c`: XDP filter with a source-address blocklist and counters. `test.sh` compiles it, loads it with
   `xdp-loader` on a veth pair and pings from two addresses. Our output: `run_native.log`, `run_skb.log`.

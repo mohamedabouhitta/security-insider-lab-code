@@ -20,12 +20,22 @@ docker run --rm --privileged -v "$PWD":/work rt-lab bash /work/run_realtime.sh -
 starts a small web server and normal traffic (web requests from .2, pings from .3), and runs `realtime.py`.
 The result of every flow goes to `results/flows.jsonl`.
 
+What you should see: every cycle prints the four stages, all flows are `normal` and `XDP_DROP` stays at 0.
+
+To try the filter stage (no attack tool needed), let every flow count as an attack:
+
+```bash
+docker run --rm --privileged -v "$PWD":/work rt-lab bash /work/run_realtime.sh --cycles 2 --window 10 --threshold 0
+```
+
+The first cycle blocks both senders, the second captures almost nothing and `XDP_DROP` is above 0.
+
 `--cycles 0` runs the cycle until it is stopped (Ctrl-C).
 
 Requirements: Docker Desktop (Linux VM with eBPF) on an Intel/x86 machine, because the native library of the flowmeter (jnetpcap) exists only for x86. The cycle works in blocks of `--window` seconds (default 10), so it is close to real time, not packet by packet.
 
-Filter test (no attack tool): `--threshold 0` makes every flow count as an attack, to show that the
-filter stage blocks the sources: `logs/run_filter_test.log`. The normal run is `logs/run_normal.log`, a longer one with 12 cycles is `logs/run_normal_long.log`.
+Our saved output: the normal run is `logs/run_normal.log`, a longer one with 12 cycles is `logs/run_normal_long.log`,
+and the filter test is `logs/run_filter_test.log`.
 
 `train_model.py` trains the model again from the CIC-IDS-2017 file (same data, split and 20 features as in Lab 3;
 the `lab3` image is built by `lab3/run.sh`, or with `docker build -t lab3 ../../lab3/code`):

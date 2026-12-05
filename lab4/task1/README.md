@@ -4,10 +4,14 @@ The `Dockerfile` in this folder downloads xdp-tools from GitHub and builds it (U
 
 ```bash
 docker build -t xdp-lab4 .          # once, a few minutes
-docker run --rm --privileged -v "$PWD":/work xdp-lab4 bash /work/run_examples.sh | tee run_examples.log
+docker run --rm --privileged -v "$PWD":/work xdp-lab4 bash /work/run_examples.sh | tee my_run.log     # our output: run_examples.log
 # one step at a time, to take a screenshot of each step:
 docker run --rm -it --privileged -e PAUSE=1 -v "$PWD":/work xdp-lab4 bash /work/run_examples.sh
 ```
+
+What you should see: in step 2 the pings from 10.0.0.2 get `0 received` and those from 10.0.0.3 get `5 received`;
+in step 3 UDP port 5000 is dropped and port 5001 is answered; in step 5 one packet ends in `DROP` and the others in `PASS`.
+With `PAUSE=1`, press Enter before each step.
 
 | Step | Tool | Example |
 |---|---|---|

@@ -7,5 +7,5 @@
 | 3 | [`task3/`](task3/README.md) | web interface for the cycle |
 | 4 | [`task4/`](task4/README.md) | Nginx, Apache and a client container with Docker Compose |
 
-Run the commands of each README inside that task folder. Task 1 builds the image that Tasks 2 and 3 start from,
-so begin there.
+Run the commands of each task README inside that task folder (for example `cd lab4/task1` from the top folder).
+Task 1 builds the image that Tasks 2 and 3 start from, so begin there.

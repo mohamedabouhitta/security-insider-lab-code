@@ -40,7 +40,7 @@ docker run --rm -v "$PWD/lab2":/lab2 -w /lab2/code python:3.12-slim sh -c \
   "pip install -q -r requirements.txt && python task2_dataset.py && python task3_preprocess.py && python task4_train.py && python task4_realtime.py replay"
 ```
 
-Numbers go to `code/results/`, figures to `images/`, trained models to `code/models/`.
+This takes about 10 minutes. Numbers go to `code/results/`, figures to `images/`, trained models to `code/models/`.
 
 On another machine a rerun can differ slightly from the saved results: in our check, Logistic Regression changed by two
 test flows, the Decision Tree search picked another maximum depth with practically the same score, and two features
