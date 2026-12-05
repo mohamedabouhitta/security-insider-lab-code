@@ -42,6 +42,10 @@ docker run --rm -v "$PWD/lab2":/lab2 -w /lab2/code python:3.12-slim sh -c \
 
 Numbers go to `code/results/`, figures to `images/`, trained models to `code/models/`.
 
+On another machine a rerun can differ slightly from the saved results: in our check, Logistic Regression changed by two
+test flows, the Decision Tree search picked another maximum depth with practically the same score, and two features
+swapped places in the ranking.
+
 Live demo (macOS only, captures on the loopback interface, asks for the sudo password for `tcpdump`; run it after the training above,
 which needs to have been done with the same library versions):
 
