@@ -1,4 +1,4 @@
-"""Validation-loss curves of the three neural networks (figure for the report)."""
+"""Validation-loss curves of the three neural networks."""
 import json
 
 import matplotlib

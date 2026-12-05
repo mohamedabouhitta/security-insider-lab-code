@@ -1,6 +1,6 @@
 #!/bin/bash
 # Lab 4, Task 4: start Nginx and Apache, ping both from a third container, and fetch their web pages.
-# PAUSE=1 waits for Enter before every step, so that each step can be screenshotted.
+# PAUSE=1 waits for Enter before every step.
 cd "$(dirname "$0")"
 export COMPOSE_PROGRESS=quiet   # no progress lines of docker compose in the output
 show() { printf '\n$ %s\n' "$*"; eval "$*"; }

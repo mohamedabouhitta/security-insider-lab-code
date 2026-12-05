@@ -1,7 +1,7 @@
 #!/bin/bash
 # Lab 4, Task 1: example commands of xdp-filter and xdpdump (xdp-tools).
 # Runs inside the xdp-lab container (--privileged), see README.md.
-# PAUSE=1 waits for Enter before every step, so that each step can be screenshotted.
+# PAUSE=1 waits for Enter before every step.
 
 show() { printf '\n$ %s\n' "$*"; eval "$*"; }
 step() { echo; echo "=================== $*"; if [ -n "${PAUSE:-}" ]; then read -r -p "[Enter]" _; fi; }

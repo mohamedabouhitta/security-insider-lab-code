@@ -11,7 +11,7 @@ Docker Compose puts the three on one network, where they find each other by serv
 
 ```bash
 ./check.sh                  # runs all steps and prints the result (our output: logs/check.log)
-PAUSE=1 ./check.sh          # one step at a time (press Enter), to take a screenshot of each step
+PAUSE=1 ./check.sh          # one step at a time (press Enter)
 ```
 
 Needs Docker with Compose (Docker Desktop, or Docker Engine with the Compose plugin). The images are downloaded the first time.
