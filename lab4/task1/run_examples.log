@@ -1,0 +1,91 @@
+
+=================== Setup: veth pair, server 10.0.0.1 here, senders 10.0.0.2 and 10.0.0.3 in namespace atk
+
+=================== 1. xdp-filter: load and status
+
+$ xdp-filter load -m native veth-srv
+
+$ xdp-filter status | head -12
+CURRENT XDP-FILTER STATUS:
+
+Aggregate per-action statistics:
+  XDP_ABORTED                                   0 pkts           0 KiB
+  XDP_DROP                                      0 pkts           0 KiB
+  XDP_PASS                                      0 pkts           0 KiB
+
+Loaded on interfaces:
+                                           Enabled features
+xdpfilt_alw_all
+  veth-srv (native mode)                   tcp,udp,ipv6,ipv4,ethernet,allow
+
+
+=================== 2. xdp-filter: block the source address 10.0.0.2
+
+$ xdp-filter ip -m src 10.0.0.2
+
+$ pingfrom 10.0.0.2 5
+5 packets transmitted, 0 received, 100% packet loss, time 4077ms
+
+$ pingfrom 10.0.0.3 5
+5 packets transmitted, 5 received, 0% packet loss, time 4051ms
+
+=================== 3. xdp-filter: block the UDP destination port 5000
+
+$ xdp-filter port -m dst -p udp 5000
+
+$ udpto 5000
+5 packets transmitted, 0 packets received, 100% packet loss
+
+$ udpto 5001
+5 packets transmitted, 5 packets received, 0% packet loss
+
+$ xdp-filter status | sed -n '/Filtered ports/,/^$/p'
+Filtered ports:
+                                           Mode             Hit counter
+  5000                                     dst,udp          5
+
+
+=================== 4. xdpdump: list the interfaces and the loaded XDP programs
+
+$ xdpdump -D
+Interface        Prio  Program name      Mode     ID   Tag               Chain actions
+--------------------------------------------------------------------------------------
+lo                     <No XDP program loaded!>
+tunl0                  <No XDP program loaded!>
+gre0                   <No XDP program loaded!>
+gretap0                <No XDP program loaded!>
+erspan0                <No XDP program loaded!>
+ip_vti0                <No XDP program loaded!>
+ip6_vti0               <No XDP program loaded!>
+sit0                   <No XDP program loaded!>
+ip6tnl0                <No XDP program loaded!>
+ip6gre0                <No XDP program loaded!>
+eth0                   <No XDP program loaded!>
+veth-srv               xdp_dispatcher    native   143  f040b5cd4a77ff79 
+ =>              10     xdpfilt_alw_all           152  8c18baf7e8ee1d20  XDP_PASS
+
+
+=================== 5. xdpdump: capture at entry and exit (one ping from 10.0.0.2 = DROP, one from 10.0.0.3 = PASS)
+
+$ brief /tmp/xd_exit.out
+veth-srv, ingress XDP program ID 152 func xdpfilt_alw_all, capture mode entry/exit
+xdpfilt_alw_all()@entry: packet size 42 bytes, id 1
+xdpfilt_alw_all()@exit[PASS]: packet size 42 bytes, id 1
+xdpfilt_alw_all()@entry: packet size 98 bytes, id 2
+xdpfilt_alw_all()@exit[DROP]: packet size 98 bytes, id 2
+xdpfilt_alw_all()@entry: packet size 70 bytes, id 3
+xdpfilt_alw_all()@exit[PASS]: packet size 70 bytes, id 3
+xdpfilt_alw_all()@entry: packet size 98 bytes, id 4
+xdpfilt_alw_all()@exit[PASS]: packet size 98 bytes, id 4
+
+8 packets captured
+0 packets dropped by perf ring
+
+=================== 6. xdpdump: write the packets to a file and read it with tcpdump
+
+$ xdpdump -i veth-srv -w /tmp/capture.pcap
+
+$ tcpdump -nr /tmp/capture.pcap -c 4 'arp or icmp' 2>/dev/null
+18:43:07.969849 IP 10.0.0.3 > 10.0.0.1: ICMP echo request, id 44, seq 1, length 64
+18:43:09.031114 IP 10.0.0.3 > 10.0.0.1: ICMP echo request, id 44, seq 2, length 64
+18:43:10.055274 IP 10.0.0.3 > 10.0.0.1: ICMP echo request, id 44, seq 3, length 64

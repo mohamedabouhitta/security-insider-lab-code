@@ -1,0 +1,299 @@
+{
+  "sklearn": "1.9.1",
+  "features": [
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Std",
+    "Destination Port",
+    "URG Flag Count",
+    "Packet Length Mean",
+    "Average Packet Size",
+    "Packet Length Std",
+    "Min Packet Length",
+    "Max Packet Length",
+    "min_seg_size_forward",
+    "Packet Length Variance",
+    "Fwd Packet Length Mean",
+    "Avg Fwd Segment Size",
+    "Bwd Packet Length Min",
+    "Fwd Packet Length Max",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Bwd IAT Total"
+  ],
+  "models": {
+    "Logistic Regression": {
+      "best_params": {
+        "C": 100
+      },
+      "cv": [
+        {
+          "params": {
+            "C": 0.1
+          },
+          "f1_mean": 0.96359,
+          "f1_std": 0.00055
+        },
+        {
+          "params": {
+            "C": 1
+          },
+          "f1_mean": 0.97539,
+          "f1_std": 0.00063
+        },
+        {
+          "params": {
+            "C": 10
+          },
+          "f1_mean": 0.98252,
+          "f1_std": 0.00052
+        },
+        {
+          "params": {
+            "C": 100
+          },
+          "f1_mean": 0.98593,
+          "f1_std": 0.00065
+        }
+      ],
+      "test": {
+        "accuracy": 0.98328,
+        "precision": 0.97176,
+        "recall": 0.99992,
+        "f1": 0.98564,
+        "false_positive_rate": 0.03913,
+        "tn": 18270,
+        "fp": 744,
+        "fn": 2,
+        "tp": 25601,
+        "roc_auc": 0.99301,
+        "predict_seconds": 0.003,
+        "predict_us_per_flow_batch": 0.067,
+        "fit_seconds": 0.211
+      }
+    },
+    "Decision Tree": {
+      "best_params": {
+        "max_depth": 10
+      },
+      "cv": [
+        {
+          "params": {
+            "max_depth": 3
+          },
+          "f1_mean": 0.99909,
+          "f1_std": 3e-05
+        },
+        {
+          "params": {
+            "max_depth": 5
+          },
+          "f1_mean": 0.99943,
+          "f1_std": 6e-05
+        },
+        {
+          "params": {
+            "max_depth": 10
+          },
+          "f1_mean": 0.99966,
+          "f1_std": 9e-05
+        },
+        {
+          "params": {
+            "max_depth": null
+          },
+          "f1_mean": 0.99966,
+          "f1_std": 0.0001
+        }
+      ],
+      "test": {
+        "accuracy": 0.99955,
+        "precision": 0.99984,
+        "recall": 0.99938,
+        "f1": 0.99961,
+        "false_positive_rate": 0.00021,
+        "tn": 19010,
+        "fp": 4,
+        "fn": 16,
+        "tp": 25587,
+        "roc_auc": 0.99995,
+        "predict_seconds": 0.0039,
+        "predict_us_per_flow_batch": 0.087,
+        "fit_seconds": 0.15
+      }
+    }
+  },
+  "logreg_coefficients": {
+    "Fwd Packet Length Max": -224.246,
+    "Destination Port": -195.877,
+    "Packet Length Variance": 173.174,
+    "Fwd Packet Length Mean": -165.318,
+    "Avg Fwd Segment Size": -165.318,
+    "Bwd IAT Total": -132.815,
+    "URG Flag Count": -57.863,
+    "Total Length of Fwd Packets": -42.336,
+    "Subflow Fwd Bytes": -42.336,
+    "Max Packet Length": -32.803,
+    "Min Packet Length": -30.165,
+    "Packet Length Mean": -29.85,
+    "min_seg_size_forward": -23.757,
+    "Bwd Packet Length Mean": 17.722,
+    "Avg Bwd Segment Size": 17.722,
+    "Bwd Packet Length Max": 10.873,
+    "Bwd Packet Length Min": -7.415,
+    "Packet Length Std": 4.805,
+    "Average Packet Size": -1.557,
+    "Bwd Packet Length Std": 0.59
+  },
+  "tree": {
+    "depth": 10,
+    "leaves": 32,
+    "importances": {
+      "Fwd Packet Length Max": 0.5758,
+      "Total Length of Fwd Packets": 0.4187,
+      "Destination Port": 0.0027,
+      "Avg Bwd Segment Size": 0.0008,
+      "Packet Length Mean": 0.0006,
+      "Subflow Fwd Bytes": 0.0004,
+      "URG Flag Count": 0.0002,
+      "Average Packet Size": 0.0002,
+      "Avg Fwd Segment Size": 0.0002,
+      "Bwd IAT Total": 0.0002,
+      "Bwd Packet Length Mean": 0.0001,
+      "Packet Length Std": 0.0001,
+      "Min Packet Length": 0.0001,
+      "min_seg_size_forward": 0.0,
+      "Bwd Packet Length Min": 0.0
+    },
+    "rules_depth2": [
+      {
+        "path": [
+          "Fwd Packet Length Max <= 21.0",
+          "Total Length of Fwd Packets <= 19.0"
+        ],
+        "samples": 22742,
+        "benign": 22545,
+        "ddos": 197
+      },
+      {
+        "path": [
+          "Fwd Packet Length Max <= 21.0",
+          "Total Length of Fwd Packets > 19.0"
+        ],
+        "samples": 102316,
+        "benign": 102,
+        "ddos": 102214
+      },
+      {
+        "path": [
+          "Fwd Packet Length Max > 21.0"
+        ],
+        "samples": 53407,
+        "benign": 53407,
+        "ddos": 0
+      }
+    ]
+  },
+  "baseline_port80_rule": {
+    "accuracy": 0.9621,
+    "precision": 0.93808,
+    "recall": 0.99996,
+    "f1": 0.96803,
+    "false_positive_rate": 0.08888,
+    "tn": 17324,
+    "fp": 1690,
+    "fn": 1,
+    "tp": 25602
+  },
+  "without_port": {
+    "features": [
+      "Bwd Packet Length Mean",
+      "Avg Bwd Segment Size",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Std",
+      "URG Flag Count",
+      "Packet Length Mean",
+      "Average Packet Size",
+      "Packet Length Std",
+      "Min Packet Length",
+      "Max Packet Length",
+      "min_seg_size_forward",
+      "Packet Length Variance",
+      "Fwd Packet Length Mean",
+      "Avg Fwd Segment Size",
+      "Bwd Packet Length Min",
+      "Fwd Packet Length Max",
+      "Subflow Fwd Bytes",
+      "Total Length of Fwd Packets",
+      "Bwd IAT Total",
+      "Down/Up Ratio"
+    ],
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 0.96979,
+        "precision": 0.95045,
+        "recall": 0.99945,
+        "f1": 0.97434,
+        "false_positive_rate": 0.07016,
+        "tn": 17680,
+        "fp": 1334,
+        "fn": 14,
+        "tp": 25589,
+        "roc_auc": 0.98026,
+        "predict_seconds": 0.0014,
+        "predict_us_per_flow_batch": 0.031
+      },
+      "Decision Tree": {
+        "accuracy": 0.99906,
+        "precision": 0.99988,
+        "recall": 0.99848,
+        "f1": 0.99918,
+        "false_positive_rate": 0.00016,
+        "tn": 19011,
+        "fp": 3,
+        "fn": 39,
+        "tp": 25564,
+        "roc_auc": 0.99997,
+        "predict_seconds": 0.0027,
+        "predict_us_per_flow_batch": 0.06
+      }
+    }
+  },
+  "time_split": {
+    "train_rows": 156157,
+    "test_rows": 66925,
+    "test_ddos_share": 0.4034,
+    "same_features": 18,
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 0.96308,
+        "precision": 0.91625,
+        "recall": 0.99985,
+        "f1": 0.95623,
+        "false_positive_rate": 0.06178,
+        "tn": 37463,
+        "fp": 2467,
+        "fn": 4,
+        "tp": 26991,
+        "roc_auc": 0.98723,
+        "predict_seconds": 0.0028,
+        "predict_us_per_flow_batch": 0.041
+      },
+      "Decision Tree": {
+        "accuracy": 0.9988,
+        "precision": 0.998,
+        "recall": 0.99904,
+        "f1": 0.99852,
+        "false_positive_rate": 0.00135,
+        "tn": 39876,
+        "fp": 54,
+        "fn": 26,
+        "tp": 26969,
+        "roc_auc": 0.99977,
+        "predict_seconds": 0.0024,
+        "predict_us_per_flow_batch": 0.036
+      }
+    }
+  }
+}

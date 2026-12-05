@@ -1,0 +1,228 @@
+{
+  "normal": {
+    "description": "browser-like requests, normal macOS TCP stack",
+    "connections": 30,
+    "seconds": 18.1,
+    "connections_seen": 30,
+    "connections_flagged_tree": 0.0,
+    "connections_flagged_logreg": 1.0,
+    "all_flows": {
+      "flows": 90,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.3333,
+      "fwd_max": {
+        "0": 60,
+        "301": 30
+      },
+      "fwd_total": {
+        "0": 60,
+        "301": 30
+      },
+      "min_seg_fwd": {
+        "32": 90
+      }
+    },
+    "flows_to_server": {
+      "flows": 60,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.5,
+      "fwd_max": {
+        "301": 30,
+        "0": 30
+      },
+      "fwd_total": {
+        "301": 30,
+        "0": 30
+      },
+      "min_seg_fwd": {
+        "32": 60
+      }
+    },
+    "flows_from_server": {
+      "flows": 30,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "0": 30
+      },
+      "fwd_total": {
+        "0": 30
+      },
+      "min_seg_fwd": {
+        "32": 30
+      }
+    },
+    "logreg_top_contributions_flagged": {}
+  },
+  "flood": {
+    "description": "shortest valid requests, normal macOS TCP stack",
+    "connections": 1229,
+    "seconds": 15.0,
+    "connections_seen": 1229,
+    "connections_flagged_tree": 0.0,
+    "connections_flagged_logreg": 1.0,
+    "all_flows": {
+      "flows": 3687,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.3333,
+      "fwd_max": {
+        "0": 2458,
+        "18": 1229
+      },
+      "fwd_total": {
+        "0": 2458,
+        "18": 1229
+      },
+      "min_seg_fwd": {
+        "32": 3687
+      }
+    },
+    "flows_to_server": {
+      "flows": 2458,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.5,
+      "fwd_max": {
+        "18": 1229,
+        "0": 1229
+      },
+      "fwd_total": {
+        "18": 1229,
+        "0": 1229
+      },
+      "min_seg_fwd": {
+        "32": 2458
+      }
+    },
+    "flows_from_server": {
+      "flows": 1229,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "0": 1229
+      },
+      "fwd_total": {
+        "0": 1229
+      },
+      "min_seg_fwd": {
+        "32": 1229
+      }
+    },
+    "logreg_top_contributions_flagged": {}
+  },
+  "normal_noopt": {
+    "description": "browser-like requests, TCP options off",
+    "connections": 30,
+    "seconds": 16.8,
+    "connections_seen": 30,
+    "connections_flagged_tree": 0.0,
+    "connections_flagged_logreg": 0.0,
+    "all_flows": {
+      "flows": 90,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "6": 60,
+        "301": 30
+      },
+      "fwd_total": {
+        "6": 30,
+        "379": 29,
+        "36": 29
+      },
+      "min_seg_fwd": {
+        "20": 90
+      }
+    },
+    "flows_to_server": {
+      "flows": 60,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "301": 30,
+        "6": 30
+      },
+      "fwd_total": {
+        "379": 29,
+        "36": 29,
+        "373": 1
+      },
+      "min_seg_fwd": {
+        "20": 60
+      }
+    },
+    "flows_from_server": {
+      "flows": 30,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "6": 30
+      },
+      "fwd_total": {
+        "6": 30
+      },
+      "min_seg_fwd": {
+        "20": 30
+      }
+    },
+    "logreg_top_contributions_flagged": {}
+  },
+  "flood_noopt": {
+    "description": "shortest valid requests, TCP options off",
+    "connections": 1223,
+    "seconds": 15.0,
+    "connections_seen": 1223,
+    "connections_flagged_tree": 0.0,
+    "connections_flagged_logreg": 0.0,
+    "all_flows": {
+      "flows": 3669,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "6": 2446,
+        "18": 1223
+      },
+      "fwd_total": {
+        "6": 1223,
+        "96": 862,
+        "36": 862
+      },
+      "min_seg_fwd": {
+        "20": 3669
+      }
+    },
+    "flows_to_server": {
+      "flows": 2446,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "18": 1223,
+        "6": 1223
+      },
+      "fwd_total": {
+        "96": 862,
+        "36": 862,
+        "90": 291
+      },
+      "min_seg_fwd": {
+        "20": 2446
+      }
+    },
+    "flows_from_server": {
+      "flows": 1223,
+      "tree_ddos": 0.0,
+      "logreg_ddos": 0.0,
+      "fwd_max": {
+        "6": 1223
+      },
+      "fwd_total": {
+        "6": 1223
+      },
+      "min_seg_fwd": {
+        "20": 1223
+      }
+    },
+    "logreg_top_contributions_flagged": {}
+  },
+  "classify_ms_median": 0.62,
+  "classify_ms_p99": 2.6629999999999927
+}

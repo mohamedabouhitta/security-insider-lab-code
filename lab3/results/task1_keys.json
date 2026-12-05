@@ -1,0 +1,7 @@
+[
+  "gaussian_nb",
+  "gradient_boosting",
+  "adaboost",
+  "knn",
+  "svm"
+]

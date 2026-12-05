@@ -1,0 +1,170 @@
+
+=== cycle 1
+1 capture     10 s on veth-srv: 131 packets
+2 flowmeter   19 flows
+3 classifier  19 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:44092 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:44108 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:44116 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:44120 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:34054 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 14 more flows in the log
+cycle 1 took 11.3 s
+
+=== cycle 2
+1 capture     10 s on veth-srv: 127 packets
+2 flowmeter   18 flows
+3 classifier  18 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:34116 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:34126 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:34136 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:58822 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:58824 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 13 more flows in the log
+cycle 2 took 10.9 s
+
+=== cycle 3
+1 capture     10 s on veth-srv: 132 packets
+2 flowmeter   19 flows
+3 classifier  19 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:58898 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:58910 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:48766 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:48782 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:48794 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 14 more flows in the log
+cycle 3 took 10.9 s
+
+=== cycle 4
+1 capture     10 s on veth-srv: 126 packets
+2 flowmeter   18 flows
+3 classifier  18 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:48840 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:56250 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:56260 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:56270 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:56272 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 13 more flows in the log
+cycle 4 took 10.8 s
+
+=== cycle 5
+1 capture     10 s on veth-srv: 116 packets
+2 flowmeter   15 flows
+3 classifier  15 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:40410 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40426 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40440 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40456 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40470 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 10 more flows in the log
+cycle 5 took 10.8 s
+
+=== cycle 6
+1 capture     10 s on veth-srv: 132 packets
+2 flowmeter   17 flows
+3 classifier  17 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:42314 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42318 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42332 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42338 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42340 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 12 more flows in the log
+cycle 6 took 10.7 s
+
+=== cycle 7
+1 capture     10 s on veth-srv: 126 packets
+2 flowmeter   18 flows
+3 classifier  18 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:40874 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40886 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40896 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40900 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40916 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 13 more flows in the log
+cycle 7 took 10.8 s
+
+=== cycle 8
+1 capture     10 s on veth-srv: 124 packets
+2 flowmeter   18 flows
+3 classifier  18 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:44400 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:44412 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:44426 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:44432 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:44440 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 13 more flows in the log
+cycle 8 took 10.7 s
+
+=== cycle 9
+1 capture     10 s on veth-srv: 129 packets
+2 flowmeter   18 flows
+3 classifier  18 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:40664 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40666 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40676 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40692 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:40708 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 13 more flows in the log
+cycle 9 took 10.8 s
+
+=== cycle 10
+1 capture     10 s on veth-srv: 128 packets
+2 flowmeter   18 flows
+3 classifier  18 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:42164 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42176 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42188 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42204 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42208 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 13 more flows in the log
+cycle 10 took 11.8 s
+
+=== cycle 11
+1 capture     10 s on veth-srv: 126 packets
+2 flowmeter   17 flows
+3 classifier  17 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:42684 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42688 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42690 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42696 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:42712 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 12 more flows in the log
+cycle 11 took 10.8 s
+
+=== cycle 12
+1 capture     10 s on veth-srv: 132 packets
+2 flowmeter   19 flows
+3 classifier  19 normal, 0 attack
+4 xdp-filter  nothing to block
+    10.0.0.2:50744 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:50756 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:50758 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:50774 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    10.0.0.2:41562 -> 10.0.0.1:8000  p(attack)=0.000  normal
+    ... 14 more flows in the log
+cycle 12 took 10.7 s
+
+=== xdp-filter status
+CURRENT XDP-FILTER STATUS:
+
+Aggregate per-action statistics:
+  XDP_ABORTED                                   0 pkts           0 KiB
+  XDP_DROP                                      0 pkts           0 KiB
+  XDP_PASS                                    982 pkts          79 KiB
+
+Loaded on interfaces:
+                                           Enabled features
+xdpfilt_alw_all
+  veth-srv (native mode)                   tcp,udp,ipv6,ipv4,ethernet,allow
+

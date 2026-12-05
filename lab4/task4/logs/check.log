@@ -1,0 +1,35 @@
+
+=================== 1. start the Nginx and the Apache container
+
+$ docker compose up -d nginx apache
+
+$ docker compose ps --format 'table {{.Name}}\t{{.Image}}\t{{.Status}}'
+NAME             IMAGE               STATUS
+task4-apache-1   httpd:2.4-alpine    Up 2 seconds
+task4-nginx-1    nginx:1.27-alpine   Up 2 seconds
+
+=================== 2. ping Nginx and Apache from a third container
+
+$ docker compose run --rm client ping -c 3 nginx | tail -4
+
+--- nginx ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.126/0.255/0.473 ms
+
+$ docker compose run --rm client ping -c 3 apache | tail -4
+
+--- apache ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.080/0.196/0.328 ms
+
+=================== 3. fetch the web pages from the third container
+
+$ docker compose run --rm client wget -qO- http://nginx | grep '<title>'
+<title>Welcome to nginx!</title>
+
+$ docker compose run --rm client wget -qO- http://apache | grep '<title>'
+<title>It works! Apache httpd</title>
+
+=================== 4. stop and remove everything
+
+$ docker compose down

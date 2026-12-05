@@ -1,0 +1,34 @@
+
+=== cycle 1  (filter test: threshold 0.0, every flow counts as attack)
+1 capture     10 s on veth-srv: 117 packets
+2 flowmeter   16 flows
+3 classifier  0 normal, 16 attack
+4 xdp-filter  blocked 10.0.0.2, 10.0.0.3
+    10.0.0.2:53008 -> 10.0.0.1:8000  p(attack)=0.000  attack
+    10.0.0.2:53020 -> 10.0.0.1:8000  p(attack)=0.000  attack
+    10.0.0.2:53028 -> 10.0.0.1:8000  p(attack)=0.000  attack
+    10.0.0.2:53032 -> 10.0.0.1:8000  p(attack)=0.000  attack
+    10.0.0.2:53036 -> 10.0.0.1:8000  p(attack)=0.000  attack
+    ... 11 more flows in the log
+cycle 1 took 10.9 s
+
+=== cycle 2  (filter test: threshold 0.0, every flow counts as attack)
+1 capture     10 s on veth-srv: 1 packets
+2 flowmeter   0 flows
+3 classifier  0 normal, 0 attack
+4 xdp-filter  nothing to block
+cycle 2 took 17.8 s
+
+=== xdp-filter status
+CURRENT XDP-FILTER STATUS:
+
+Aggregate per-action statistics:
+  XDP_ABORTED                                   0 pkts           0 KiB
+  XDP_DROP                                     26 pkts           2 KiB
+  XDP_PASS                                    103 pkts           8 KiB
+
+Loaded on interfaces:
+                                           Enabled features
+xdpfilt_alw_all
+  veth-srv (native mode)                   tcp,udp,ipv6,ipv4,ethernet,allow
+

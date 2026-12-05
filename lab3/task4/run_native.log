@@ -1,0 +1,28 @@
+### compile
+-rw-r--r-- 1 root root 9080 Nov 16 22:54 xdp_blocklist.o
+### topology: veth-srv (10.0.0.1) <-> namespace atk (10.0.0.2, 10.0.0.3)
+### load with xdp-loader (mode: native)
+Interface        Prio  Program name      Mode     ID   Tag               Chain actions
+--------------------------------------------------------------------------------------
+veth-srv               xdp_dispatcher    native   718  f040b5cd4a77ff79 
+ =>              50     xdp_blocklist             727  82ebc5d7a87e4799  XDP_PASS
+
+### before blocking
+20 packets transmitted, 20 received, 0% packet loss, time 1019ms
+20 packets transmitted, 20 received, 0% packet loss, time 1002ms
+### block 10.0.0.2 (0a 00 00 02 = network byte order)
+[{
+        "key": 33554442,
+        "value": 0
+    }
+]
+20 packets transmitted, 0 received, 100% packet loss, time 1004ms
+20 packets transmitted, 20 received, 0% packet loss, time 1016ms
+### counters
+blocklist entry dropped: 20
+passed 60
+dropped 20
+### unblock 10.0.0.2
+20 packets transmitted, 20 received, 0% packet loss, time 1005ms
+### unload
+veth-srv               <No XDP program loaded!>
