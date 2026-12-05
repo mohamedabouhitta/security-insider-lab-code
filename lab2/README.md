@@ -54,3 +54,6 @@ cd lab2/code
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt      # Python 3.12 or newer
 ./live_demo.sh            # port 8080; ./live_demo.sh 80 for port 80
 ```
+
+The lines printed while it runs can repeat and jump back about 10 seconds: a new line starts whenever a flow that ended
+by idle timeout and a flow that just ended arrive in turn. The summary at the end counts every flow once.
