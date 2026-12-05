@@ -47,7 +47,7 @@ test flows, the Decision Tree search picked another maximum depth with practical
 swapped places in the ranking.
 
 Live demo (optional, the live test of the Lab 2 report). The web server, the normal requests and the flood all stay on
-127.0.0.1, the machine itself; do not point the traffic script at anything else. (macOS only, captures on the loopback interface, asks for the sudo password for `tcpdump`; run it after the training above,
+127.0.0.1, the machine itself (the address is fixed in the code). (macOS only, captures on the loopback interface, asks for the sudo password for `tcpdump`; run it after the training above,
 which needs to have been done with the same library versions):
 
 ```bash
