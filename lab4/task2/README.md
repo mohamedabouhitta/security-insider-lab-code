@@ -36,6 +36,7 @@ Requirements: Docker Desktop (Linux VM with eBPF) on an Intel/x86 machine, becau
 
 Our saved output: the normal run is `logs/run_normal.log`, a longer one with 12 cycles is `logs/run_normal_long.log`,
 and the filter test is `logs/run_filter_test.log`.
+The screenshots in the report come from separate runs, so packet counts differ by a few from these logs.
 
 `train_model.py` trains the model again from the CIC-IDS-2017 file (same data, split and 20 features as in Lab 3;
 the `lab3` image is built by `lab3/run.sh`, or with `docker build -t lab3 ../../lab3/code`):
