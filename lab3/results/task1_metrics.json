@@ -1,0 +1,88 @@
+[
+  {
+    "model": "Gaussian Naive Bayes",
+    "accuracy": 0.983347154671986,
+    "precision": 0.972120935885749,
+    "recall": 0.999648478693903,
+    "f1": 0.9856925535807128,
+    "roc_auc": 0.9813108711945913,
+    "tn": 18280,
+    "fp": 734,
+    "fn": 9,
+    "tp": 25594,
+    "train_seconds": 0.08,
+    "predict_seconds": 0.01,
+    "params": {}
+  },
+  {
+    "model": "Gradient Boosting",
+    "accuracy": 0.9993948494968286,
+    "precision": 0.9998827300445626,
+    "recall": 0.9990626098504082,
+    "f1": 0.9994725017094852,
+    "roc_auc": 0.9999958608543892,
+    "tn": 19011,
+    "fp": 3,
+    "fn": 24,
+    "tp": 25579,
+    "train_seconds": 29.01,
+    "predict_seconds": 0.06,
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.1
+    }
+  },
+  {
+    "model": "AdaBoost",
+    "accuracy": 0.9987896989936571,
+    "precision": 0.999140389950377,
+    "recall": 0.9987501464672108,
+    "f1": 0.9989452300961013,
+    "roc_auc": 0.9999904501796801,
+    "tn": 18992,
+    "fp": 22,
+    "fn": 32,
+    "tp": 25571,
+    "train_seconds": 10.6,
+    "predict_seconds": 0.11,
+    "params": {
+      "n_estimators": 50
+    }
+  },
+  {
+    "model": "k-Nearest Neighbors",
+    "accuracy": 0.9994845014232243,
+    "precision": 0.9994532958450484,
+    "recall": 0.999648478693903,
+    "f1": 0.9995508777411103,
+    "roc_auc": 0.9996857135439841,
+    "tn": 19000,
+    "fp": 14,
+    "fn": 9,
+    "tp": 25594,
+    "train_seconds": 0.02,
+    "predict_seconds": 17.16,
+    "params": {
+      "k": 5
+    }
+  },
+  {
+    "model": "SVM (RBF kernel)",
+    "accuracy": 0.98177824596006,
+    "precision": 0.9692942601847645,
+    "recall": 0.9999218841542007,
+    "f1": 0.9843698933000096,
+    "roc_auc": 0.9966321436040232,
+    "tn": 18203,
+    "fp": 811,
+    "fn": 2,
+    "tp": 25601,
+    "train_seconds": 1081.09,
+    "predict_seconds": 17.85,
+    "params": {
+      "C": 1.0,
+      "gamma": "scale"
+    }
+  }
+]

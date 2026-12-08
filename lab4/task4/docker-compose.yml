@@ -1,0 +1,11 @@
+# Lab 4, Task 4: an Nginx server, an Apache server and a client container on one Docker network.
+# Compose puts all services on one network and lets them find each other by service name.
+services:
+  nginx:
+    image: nginx:1.27-alpine
+  apache:
+    image: httpd:2.4-alpine
+  client:
+    image: alpine:3.20
+    depends_on: [nginx, apache]
+    profiles: ["client"]   # started only for the check, see check.sh

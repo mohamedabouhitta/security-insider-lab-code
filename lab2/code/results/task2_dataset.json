@@ -1,0 +1,46 @@
+{
+  "rows": 225745,
+  "columns": 79,
+  "features": 78,
+  "labels": {
+    "DDoS": 128027,
+    "BENIGN": 97718
+  },
+  "label_share": {
+    "DDoS": 0.5671,
+    "BENIGN": 0.4329
+  },
+  "top_ports": {
+    "BENIGN": {
+      "53": 31950,
+      "443": 13485,
+      "80": 8927,
+      "8080": 510,
+      "123": 362
+    },
+    "DDoS": {
+      "80": 128024,
+      "64869": 1,
+      "64873": 1,
+      "27636": 1
+    }
+  },
+  "ddos_to_port_80": 128024,
+  "benign_to_port_80": 8927,
+  "medians": {
+    "BENIGN": {
+      "Total Fwd Packets": 2.0,
+      "Total Length of Fwd Packets": 70.0,
+      "Bwd Packet Length Mean": 13.0,
+      "Flow Duration": 171388.5
+    },
+    "DDoS": {
+      "Total Fwd Packets": 4.0,
+      "Total Length of Fwd Packets": 26.0,
+      "Bwd Packet Length Mean": 1934.5,
+      "Flow Duration": 1878978.0
+    }
+  },
+  "first_ddos_row": 18883,
+  "last_ddos_row": 197542
+}

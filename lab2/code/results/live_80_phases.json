@@ -1,0 +1,30 @@
+[
+  {
+    "name": "normal",
+    "description": "browser-like requests, normal macOS TCP stack",
+    "start": 1794323032.571338,
+    "end": 1794323052.126994,
+    "connections": 30
+  },
+  {
+    "name": "flood",
+    "description": "shortest valid requests, normal macOS TCP stack",
+    "start": 1794323064.132276,
+    "end": 1794323079.151458,
+    "connections": 1224
+  },
+  {
+    "name": "normal_noopt",
+    "description": "browser-like requests, TCP options off",
+    "start": 1794323091.156655,
+    "end": 1794323108.425913,
+    "connections": 30
+  },
+  {
+    "name": "flood_noopt",
+    "description": "shortest valid requests, TCP options off",
+    "start": 1794323120.429673,
+    "end": 1794323135.435068,
+    "connections": 1217
+  }
+]

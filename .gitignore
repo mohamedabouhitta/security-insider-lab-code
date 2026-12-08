@@ -1,0 +1,16 @@
+# dataset and generated files
+data/
+lab2/code/data/
+lab2/code/models/
+lab2/code/results/*_flows.csv
+lab2/task1/input/
+lab2/task1/output/*.csv
+lab3/results/prepared.npz
+lab3/results/scores_*.npy
+lab4/task2/results/
+*.pcap
+*.pcapng
+*.o
+__pycache__/
+.venv/
+.DS_Store

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDoS Detection and Filtering</title>
+<style>
+  :root { --bg:#1d2124; --panel:#262b2f; --line:#3b4348; --text:#e8ecee; --muted:#9aa5ab; --amber:#f2a33a; --ok:#6fcf97; --bad:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 28px 0 8px; }
+  .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; }
+  label { display:block; font-size:14px; color:var(--muted); margin-bottom:6px; }
+  select, input { height:40px; padding:0 10px; border-radius:6px; border:1px solid var(--line); background:#f4f6f7; color:#1d2124; font-size:16px; }
+  select { min-width: 260px; } input { width: 120px; }
+  button { height:40px; padding:0 18px; border:0; border-radius:6px; background:var(--amber); color:#1d2124; font-size:16px; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid #8ec9ff; outline-offset:2px; }
+  #status { margin-top:16px; min-height:24px; color:var(--muted); }
+  #status.error { color:var(--bad); }
+  .table-wrap { max-height: 420px; overflow:auto; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:9px 12px; white-space:nowrap; }
+  th { position:sticky; top:0; background:#30373c; font-weight:600; }
+  tr + tr td { border-top:1px solid var(--line); }
+  .Normal { color:var(--ok); } .Malicious { color:var(--bad); font-weight:600; }
+  .empty { padding:20px 12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>DDoS Detection and Filtering</h1>
+  <div class="controls">
+    <div><label for="iface">Available local interfaces</label><select id="iface"></select></div>
+    <div><label for="secs">Enter timespan (seconds)</label><input id="secs" type="number" min="1" max="60" value="10"></div>
+    <button id="start">Start packet capture</button>
+  </div>
+  <div id="status" role="status">Idle.</div>
+
+  <h2>Algorithm output</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Src IP</th><th>Src Port</th><th>Dst IP</th><th>Dst Port</th><th>Timestamp</th><th>Result</th><th>Filter</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="empty">No capture yet.</div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const status = (text, error) => { $("status").textContent = text; $("status").className = error ? "error" : ""; };
+
+async function loadInterfaces() {
+  const names = await (await fetch("/api/interfaces")).json();
+  $("iface").innerHTML = names.map((n) => `<option>${n}</option>`).join("");
+  if (names.includes("veth-srv")) $("iface").value = "veth-srv";
+}
+
+function show(flows) {
+  $("rows").innerHTML = "";
+  for (const f of flows) {
+    const tr = document.createElement("tr");
+    for (const v of [f.src, f.sport, f.dst, f.dport, f.time]) { const td = document.createElement("td"); td.textContent = v; tr.append(td); }
+    const r = document.createElement("td"); r.textContent = f.result; r.className = f.result; tr.append(r);
+    const a = document.createElement("td"); a.textContent = f.action === "blocked" ? "source blocked" : "-"; tr.append(a);
+    $("rows").append(tr);
+  }
+  $("empty").style.display = flows.length ? "none" : "block";
+  if (!flows.length) $("empty").textContent = "No flows in this capture.";
+}
+
+$("start").addEventListener("click", async () => {
+  const iface = $("iface").value, seconds = Number($("secs").value);
+  if (!(seconds >= 1 && seconds <= 60)) { status("The timespan must be between 1 and 60 seconds.", true); return; }
+  $("start").disabled = true;
+  status(`Capturing on ${iface} for ${seconds} s ...`);
+  try {
+    const res = await fetch("/api/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ iface, seconds }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "request failed");
+    show(data.flows);
+    const bad = data.flows.filter((f) => f.result === "Malicious").length;
+    status(`${data.flows.length} flows: ${data.flows.length - bad} normal, ${bad} malicious. Blocked sources: ${data.blocked.length ? data.blocked.join(", ") : "none"}.`);
+  } catch (e) {
+    status(`Error: ${e.message}`, true);
+  } finally {
+    $("start").disabled = false;
+  }
+});
+
+loadInterfaces().catch(() => status("Could not load the interfaces.", true));
+</script>
+</body>
+</html>

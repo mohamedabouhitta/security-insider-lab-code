@@ -1,0 +1,53 @@
+[
+  {
+    "model": "MLP",
+    "accuracy": 0.9947777752874465,
+    "precision": 0.9919717654359292,
+    "recall": 0.9989844940046089,
+    "f1": 0.995465779282698,
+    "roc_auc": 0.9999257788539913,
+    "tn": 18807,
+    "fp": 207,
+    "fn": 26,
+    "tp": 25577,
+    "train_seconds": 32.17,
+    "predict_seconds": 0.01,
+    "parameters": 3457,
+    "epochs_run": 60,
+    "best_epoch": 59
+  },
+  {
+    "model": "LSTM",
+    "accuracy": 0.9944639935450613,
+    "precision": 0.9914334444530584,
+    "recall": 0.9989844940046089,
+    "f1": 0.99519464601856,
+    "roc_auc": 0.9998856147624011,
+    "tn": 18793,
+    "fp": 221,
+    "fn": 26,
+    "tp": 25577,
+    "train_seconds": 194.5,
+    "predict_seconds": 0.32,
+    "parameters": 4513,
+    "epochs_run": 60,
+    "best_epoch": 52
+  },
+  {
+    "model": "CNN",
+    "accuracy": 0.9948001882690455,
+    "precision": 0.9920102393049683,
+    "recall": 0.9989844940046089,
+    "f1": 0.9954851515977114,
+    "roc_auc": 0.999961897264549,
+    "tn": 18808,
+    "fp": 206,
+    "fn": 26,
+    "tp": 25577,
+    "train_seconds": 134.37,
+    "predict_seconds": 0.1,
+    "parameters": 11937,
+    "epochs_run": 60,
+    "best_epoch": 60
+  }
+]
